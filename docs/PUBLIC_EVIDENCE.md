@@ -18,6 +18,13 @@ This file separates what is already completed locally from what still requires a
 - Pre-registered threshold-sensitivity sweep (0.20–0.50, 700 clinical rows, two added baselines): prediction–utility discordance judged **robust** — the AUPRC-best model is utility-worst at all five thresholds; the non-learned persistence baseline becomes utility-best at the three higher thresholds.
 - Paired 24 h CGM/insulin trace figure; serial execution fallback documented after a 6-worker pool hit MemoryError on the host.
 
+## Public update (2026-12-05)
+
+- Remote HEAD: `6967e16` (`Add multi-seed and scenario robustness results plus preprint draft`), 17 files changed.
+- Newly public: `paper/main.tex`, `paper/refs.bib`, `paper/preview.html` (English preprint draft); `results/aid_extended/seeds/` (4 files) and `results/aid_extended/scenarios/` (4 files); updated `RESULTS.md`, `EVIDENCE_CARD.md`, `PAPER_OUTLINE.md`, `README.md`; scenario-column bug fix in `extended.py`.
+- GitHub Actions: run `47447590690` — success on Python 3.10 / 3.11 / 3.12.
+- Claim discipline: draft is **not submitted, not peer reviewed, no DOI**; do not write "published / accepted / DOI obtained".
+
 ## Public (verified 2026-12-04)
 
 - Public repository: https://github.com/EthanShanghai/cgm-cardio (public, default branch `main`).
