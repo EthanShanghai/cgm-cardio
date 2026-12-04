@@ -6,6 +6,6 @@ authors:
   - name: "cgm-cardio contributors"
 version: 0.2.0
 date-released: 2026-12-04
-url: "https://github.com/REPLACE_WITH_PUBLIC_REPOSITORY/cgm-cardio"
+url: "https://github.com/EthanShanghai/cgm-cardio"
 license: MIT
-repository-code: "https://github.com/REPLACE_WITH_PUBLIC_REPOSITORY/cgm-cardio"
+repository-code: "https://github.com/EthanShanghai/cgm-cardio"

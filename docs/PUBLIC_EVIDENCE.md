@@ -18,11 +18,16 @@ This file separates what is already completed locally from what still requires a
 - Pre-registered threshold-sensitivity sweep (0.20–0.50, 700 clinical rows, two added baselines): prediction–utility discordance judged **robust** — the AUPRC-best model is utility-worst at all five thresholds; the non-learned persistence baseline becomes utility-best at the three higher thresholds.
 - Paired 24 h CGM/insulin trace figure; serial execution fallback documented after a 6-worker pool hit MemoryError on the host.
 
+## Public (verified 2026-12-04)
+
+- Public repository: https://github.com/EthanShanghai/cgm-cardio (public, default branch `main`).
+- Public commit history: initial commit `e484f82`; CI-fix commit `fdf7cec`.
+- Release: https://github.com/EthanShanghai/cgm-cardio/releases/tag/v0.2.0
+- GitHub Actions: https://github.com/EthanShanghai/cgm-cardio/actions/runs/47383999503 — success on Python 3.10 / 3.11 / 3.12.
+- Note: the first CI run on `e484f82` failed because Ubuntu 26.04 runners no longer provide Python 3.9; fixed in `fdf7cec` by moving to a 3.10–3.12 matrix and making simulator imports lazy. Both failures and the fix are public in the Actions history.
+
 ## Not yet completed
 
-- Public GitHub repository URL.
-- Public commit history under the author's account.
-- GitHub Actions run on the public repository.
 - External issue or pull request to another project.
 - Zenodo DOI.
 - arXiv preprint (with DataCite DOI).

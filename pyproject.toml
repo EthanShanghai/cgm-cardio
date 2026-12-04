@@ -7,7 +7,7 @@ name = "cgm-cardio"
 version = "0.2.0"
 description = "Reproducible CGM signal analysis and task-aware AI safety benchmarks for automated insulin delivery"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "cgm-cardio contributors"}]
 dependencies = [
