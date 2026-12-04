@@ -185,3 +185,35 @@ MLP's risk scores are well calibrated (Brier 0.080, best) and produce the fewest
 - `aid_extended/thresholds/extended_model_comparison.csv` — 5 rows at the primary threshold 0.35
 - `aid_extended/thresholds/threshold_sensitivity.png` — downstream utility across thresholds
 - `aid_extended/thresholds/threshold_run_manifest.json` — run identity
+
+---
+
+# Extended benchmark v0.2.1: multi-seed stability (completed)
+
+Run identity: `aid_extended/seeds/seed_run_manifest.json`. Three additional patient splits (seeds 7 / 13 / 21) with the same 20/10 group split, 24 h horizon and three core forecasters. The published primary run (seed 42) is included from `results/aid/` rather than re-simulated. Bootstrap CIs use 2000 draws over the three per-seed TBR-reduction values.
+
+| Model | Mean TBR<70 reduction | SD | 95% CI (bootstrap) | Mean AUPRC | Utility rank | AUPRC rank | Concordant |
+|---|---:|---:|---|---:|---:|---:|---|
+| logistic | 31.5 pp | 1.7 | [30.4, 33.5] | 0.725 | 1 | 1 | yes |
+| random_forest | 30.4 pp | 1.3 | [29.2, 31.8] | 0.697 | 2 | 3 | **no** |
+| mlp | 28.0 pp | 1.8 | [26.4, 29.8] | 0.713 | 3 | 2 | **no** |
+
+The prediction–utility discordance replicates across independent patient splits: MLP ranks 2nd on AUPRC but last on downstream utility, and its 95% CI [26.4, 29.8] does not overlap logistic's [30.4, 33.5]. Logistic is both the best discriminator and the best safety-layer choice in this cohort — a convergence, not a guarantee (the threshold sweep showed the inversion can appear under other configurations). With only three seeds the CIs are descriptive, not a significance test; a paired multi-seed test remains future work.
+
+Output files: `seed_stability.csv` (9 rows), `seed_summary.csv` (3 rows), `seed_stability.png`, `seed_run_manifest.json`.
+
+---
+
+# Extended benchmark v0.2.1: meal-scenario robustness (completed)
+
+Run identity: `aid_extended/scenarios/scenario_run_manifest.json`. Three held-out meal-schedule perturbations on the fixed test cohort: `meal_timing_shift` (meals moved ±1 h), `missed_meal` (no breakfast), `late_snack` (21:30, 25 g). 150 clinical rows (3 scenarios × 5 controllers × 10 patients).
+
+| Scenario | Unsafe TBR<70 | Best AI arm | TBR reduction | Basal-bolus TBR<70 |
+|---|---:|---|---:|---:|
+| meal_timing_shift | 51.8% | logistic | 31.3 pp | 3.7% |
+| missed_meal | 53.1% | random_forest | 35.1 pp | 1.4% |
+| late_snack | 50.1% | logistic | 34.8 pp | 4.9% |
+
+All three AI safety layers reduce TBR<70 by 26.4–35.1 pp under every perturbation. Logistic is the best arm in two of three scenarios, consistent with the primary and multi-seed runs. The standard basal-bolus controller remains far safer (TBR 1.4–4.9%) than any AI-rescue arm — the comparator boundary is unchanged. These are timing/size perturbations only, not physiological manipulations or CGM-signal dropout.
+
+Output files: `extended_scenario_clinical_metrics.csv` (150 rows), `extended_scenario_summary.csv` (15 rows), `extended_scenario_tbr.png`, `scenario_run_manifest.json`.

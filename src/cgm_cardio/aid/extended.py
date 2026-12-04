@@ -480,10 +480,12 @@ def run_scenario_robustness(
                 models, 0.35, hours, workers,
             ))
         frame = pd.DataFrame(rows)
-        frame.insert(0, "scenario", scenario)
+        # _metrics_row already carries a scenario field from the trace attrs;
+        # assign (not insert) so repeated runs on updated traces stay idempotent.
+        frame["scenario"] = scenario
         clinical_rows.extend(frame.to_dict("records"))
         summary = _summarize(rows)
-        summary.insert(0, "scenario", scenario)
+        summary["scenario"] = scenario
         summary_rows.extend(summary.to_dict("records"))
 
     clinical = pd.DataFrame(clinical_rows)

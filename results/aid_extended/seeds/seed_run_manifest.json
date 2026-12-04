@@ -1,0 +1,18 @@
+{
+  "stage": "multi_seed_stability",
+  "additional_seeds": [
+    7,
+    13,
+    21
+  ],
+  "primary_seed": 42,
+  "models": [
+    "logistic",
+    "random_forest",
+    "mlp"
+  ],
+  "hours_per_trace": 24.0,
+  "n_seed_model_pairs": 9,
+  "note": "primary seed 42 rows are not re-simulated; see results/aid/ primary run",
+  "scope": "in-silico methodological benchmark; not clinical evidence"
+}

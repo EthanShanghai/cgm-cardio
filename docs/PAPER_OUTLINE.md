@@ -66,16 +66,16 @@
 | # | 缺口 | 为什么会被挑 | 补法 | 状态 |
 |---:|---|---|---|---|
 | 1 | **阈值 0.35 敏感性** | 结论可能随阈值反转，会被质疑"预测—效用错位只是阈值假象" | 扫 0.20/0.30/0.35/0.40/0.50 重跑闭环，报告 TBR 降幅与排序是否稳定。**头号必补** | ✅ 已完成。700 条临床行；按预注册规则判定 **robust**：AUPRC 最优的 MLP 在 5 个阈值下效用排名**全部第 5（最差）**，rank_gap 恒为 +4，非阈值假象。见 `results/RESULTS.md` 扩展章节与 `threshold_rank_stability.csv` |
-| 2 | 多 seed / 置信区间 | 现只有点估计，无 CI、无显著性检验 | 至少 5 个 seed，bootstrap CI，配对比较 | 🟡 代码就绪（`run_seed_stability`：7/13/21 + 主 42，2000-draw bootstrap），实验未运行 |
+| 2 | 多 seed / 置信区间 | 现只有点估计，无 CI、无显著性检验 | 至少 5 个 seed，bootstrap CI，配对比较 | ✅ 已完成 7/13/21 三个额外划分 + 主 42，2000-draw bootstrap：logistic 31.5 pp [30.4, 33.5] vs MLP 28.0 pp [26.4, 29.8]，区间不重叠。n=3，区间为描述性；配对显著性检验列为 future work |
 | 3 | 对照模型偏弱 | 仅三个 sklearn 模型，说服力有限 | 加 persistence、一个梯度提升或 LSTM 基线 | ✅ 已完成。新增 `hist_gb`（梯度提升）与非学习 `persistence`；后者 AUPRC 最低却在 0.35–0.50 三个高阈值下效用最高，进一步支持"准确率≠效用" |
-| 4 | 场景覆盖窄 | 仅 nominal + meal_size_shift | 补 meal_timing_shift、漏餐、CGM 缺失、运动扰动 | 🟡 代码就绪（`run_scenario_robustness`：meal_timing_shift / missed_meal / late_snack），实验未运行；CGM 缺失与运动扰动未纳入 |
+| 4 | 场景覆盖窄 | 仅 nominal + meal_size_shift | 补 meal_timing_shift、漏餐、CGM 缺失、运动扰动 | ✅ meal_timing_shift / missed_meal / late_snack 三场景已完成（150 条临床行），AI 臂降 TBR 26.4–35.1 pp，logistic 两场景最优；CGM 缺失与运动扰动仍未纳入，已写入论文 Limitations |
 | 5 | Figure 2 缺失 | 旧提纲列了 "CGM traces for unsafe vs AI-safety controller"，结果目录里没有 | 补单患者 24h 对照轨迹图 | ✅ 已完成。`results/aid_trace_comparison.png`，数据已核对（早期重合、后期分叉） |
-| 6 | State of the field | JOSS 与期刊都会问"为何不直接贡献给现有项目" | 写清 build vs. contribute，呼应 `EXTERNAL_PR.md` 的 GluPredKit 策略 | ⬜ 待写入论文正文 |
-| 7 | **AI usage disclosure** | JOSS 强制；其他期刊也日益要求 | 写明工具/版本/用途，声明人工复核全部输出、核心设计决策由人做出 | ⬜ 待写入论文正文 |
-| 8 | 必引文献 | 漏掉 2605.00645 会被直接指出"未对比同期工作" | 见第 5 节 | ⬜ 待写入论文正文 |
-| 9 | 投稿元数据 | 缺一即退修 | 单位、ORCID、数据/代码可用性声明、伦理 "not applicable"、利益冲突、funding "none" | ⬜ 待写入论文正文 |
+| 6 | State of the field | JOSS 与期刊都会问"为何不直接贡献给现有项目" | 写清 build vs. contribute，呼应 `EXTERNAL_PR.md` 的 GluPredKit 策略 | ✅ 已写入 `paper/main.tex` §5.4 / `preview.html` §5.4 |
+| 7 | **AI usage disclosure** | JOSS 强制；其他期刊也日益要求 | 写明工具/版本/用途，声明人工复核全部输出、核心设计决策由人做出 | ✅ 已写入 §8（含"无伪造数据/引文/结果"声明与人工复核范围） |
+| 8 | 必引文献 | 漏掉 2605.00645 会被直接指出"未对比同期工作" | 见第 5 节 | ✅ 9 篇全部核准书目信息并写入 `paper/refs.bib`；2605.00645 在 §1/§2/§5.1 显式对比 |
+| 9 | 投稿元数据 | 缺一即退修 | 单位、ORCID、数据/代码可用性声明、伦理 "not applicable"、利益冲突、funding "none" | 🟡 数据/伦理/利益冲突/funding 已写入 §7–8；**姓名、单位、邮箱、ORCID为占位符，须由作者填写后才能上传 arXiv** |
 
-**投稿就绪度判断**：头号必补（阈值稳健性）已解决且结论比预注册更强，加上两个强基线与轨迹图，已满足 arXiv 预印本的证据门槛。剩余 2/4 为加固项（多 seed CI、场景扰动），6–9 为写作项。仍未公开仓库，arXiv 投稿的前置条件尚缺。
+**投稿就绪度判断（2026-12-05 更新）**：1–8 项全部完成。阈值稳健性、多 seed CI、场景扰动三项加固实验均已跑完并落盘；仓库已公开（v0.2.0 release + CI 全绿）；英文全文草稿已完成于 `paper/main.tex`（含 9 篇核准引文、全部图表、AI usage disclosure、§5.4 build vs. contribute）。**唯一剩余阻塞项是第 9 项：作者姓名、单位、邮箱、ORCID 需由本人填写**，填完即可上传 arXiv（cs.LG + q-bio.QM）。本地无 LaTeX 编译器，可用 Overleaf 免费在线编译；`paper/preview.html` 为即时可读的全文预览。
 
 ## 5. 最小必引文献集
 

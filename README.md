@@ -96,18 +96,23 @@ Key outputs:
 Four pre-registered robustness checks extend the primary run without overwriting it:
 
 ```bash
+# Install the simulator extra first: pip install -e ".[aid]"
 # Serial by default: each Windows worker loads the full scientific stack,
 # so a large process pool can exhaust memory. Run stages independently so a
 # failure in one stage does not discard completed results.
 for STAGE in thresholds seeds scenarios; do
-  PYTHONPATH=src MPLBACKEND=Agg .venv-aid/Scripts/python.exe \
+  PYTHONPATH=src MPLBACKEND=Agg python \
     scripts/run_extended_benchmark.py --stage $STAGE --workers 1 --hours 24
 done
 
 # Paired 24 h CGM/insulin trace from saved results; no re-simulation.
-PYTHONPATH=src MPLBACKEND=Agg .venv-aid/Scripts/python.exe \
+PYTHONPATH=src MPLBACKEND=Agg python \
   scripts/plot_trace_comparison.py
 ```
+
+All three stages are complete in this release; their results are in `results/aid_extended/`.
+The multi-seed stage checkpoints after every seed, and the scenario stage after every
+scenario, so an interruption cannot discard completed simulation work.
 
 | Stage | Output directory | What it tests |
 |---|---|---|
@@ -137,6 +142,12 @@ See [protocol](docs/PROTOCOL.md), [data card](docs/DATA_CARD.md) and [publicatio
 - Public evidence status: [docs/PUBLIC_EVIDENCE.md](docs/PUBLIC_EVIDENCE.md)
 - Technical capability map: [docs/TECHNICAL_LEARNING_PATH.md](docs/TECHNICAL_LEARNING_PATH.md)
 - Issues and pull requests should contain no patient-level or identifiable data.
+
+## Preprint draft
+
+`paper/main.tex` + `paper/refs.bib` contain a complete English preprint draft titled *Does better hypoglycemia forecasting improve closed-loop safety? An in-silico benchmark of model selection for a predictive low-glucose suspend layer*. It reports the primary run plus all three extended experiments (threshold sweep, multi-seed bootstrap, meal perturbations), explicitly cites arXiv:2605.00645 as complementary controller-side evidence, and includes a full AI usage disclosure. `paper/preview.html` is a self-contained reading version with the figures inlined from `results/`.
+
+Status: **draft, not submitted, not peer reviewed.** Author names, affiliations, email and ORCID are placeholders in `main.tex` and must be filled before arXiv upload. No local TeX compiler is required: Overleaf compiles the source for free. Subjects proposed: cs.LG + q-bio.QM.
 
 ## Citation
 

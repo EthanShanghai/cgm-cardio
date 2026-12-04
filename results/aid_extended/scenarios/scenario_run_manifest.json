@@ -1,0 +1,18 @@
+{
+  "stage": "scenario_robustness",
+  "seed": 42,
+  "hours_per_trace": 24.0,
+  "scenarios": [
+    "meal_timing_shift",
+    "missed_meal",
+    "late_snack"
+  ],
+  "models": [
+    "logistic",
+    "random_forest",
+    "mlp"
+  ],
+  "workers": 1,
+  "n_clinical_rows": 150,
+  "scope": "in-silico methodological benchmark; not clinical evidence"
+}

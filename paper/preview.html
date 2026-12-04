@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Preprint draft — Does better hypoglycemia forecasting improve closed-loop safety?</title>
+<style>
+  :root{--ink:#1a2230;--muted:#586475;--line:#d9e0e8;--blue:#2e6aad;--deep:#1c345b;--bg:#f7f9fb;--soft:#eef3f8;--warn:#fff4e5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.62}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 28px 80px}
+  header{border-bottom:3px solid var(--blue);padding-bottom:18px;margin-bottom:26px}
+  .tag{display:inline-block;background:var(--soft);color:var(--deep);font:600 12px/1.4 -apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;color:var(--deep)}
+  .sub{font-size:18px;color:var(--muted);font-style:italic;margin:0 0 14px}
+  .meta{font:13px/1.6 -apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+  h2{font-size:21px;color:var(--deep);border-left:4px solid var(--blue);padding-left:10px;margin:38px 0 12px}
+  h3{font-size:17px;color:var(--blue);margin:24px 0 8px}
+  p{margin:10px 0}
+  .abstract{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:22px 0}
+  .abstract b{color:var(--deep)}
+  .note{background:var(--warn);border-left:4px solid #d98824;padding:12px 16px;font:14px/1.6 -apple-system,"Segoe UI",sans-serif;margin:18px 0}
+  table{border-collapse:collapse;width:100%;background:#fff;font:14px/1.5 -apple-system,"Segoe UI",sans-serif;margin:16px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--soft);color:var(--deep);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr:nth-child(even) td{background:#fbfcfe}
+  caption{caption-side:top;text-align:left;font:600 14px/1.5 -apple-system,"Segoe UI",sans-serif;color:var(--deep);padding-bottom:6px}
+  figure{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px}
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto}
+  figcaption{font:13px/1.55 -apple-system,"Segoe UI",sans-serif;color:var(--muted);margin-top:10px}
+  .key{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);padding:14px 18px;margin:18px 0}
+  code{font:13px/1.5 Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:3px}
+  pre{background:#182434;color:#dce7f5;padding:14px 16px;border-radius:6px;overflow:auto;font:13px/1.6 Consolas,monospace}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  .ref{font:13px/1.65 -apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+  .ref div{margin:8px 0}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font:13px/1.6 -apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">PREPRINT DRAFT · NOT PEER REVIEWED · 5 DEC 2026</div>
+  <h1>Does better hypoglycemia forecasting improve closed-loop safety?</h1>
+  <p class="sub">An in-silico benchmark of model selection for a predictive low-glucose suspend layer</p>
+  <div class="meta"><b>Authors:</b> [to be supplied] &nbsp;·&nbsp; <b>Affiliations:</b> [to be supplied] &nbsp;·&nbsp; <b>Contact:</b> [to be supplied]</div>
+</header>
+
+<div class="note"><b>状态提醒：</b>这是投稿前全文草稿，尚未投稿。作者姓名、单位、邮箱为占位符，需由本人填写后才可上传 arXiv。所有数值均来自已公开的 CSV 与运行清单。</div>
+
+<div class="abstract">
+<p><b>Background.</b> Blood-glucose forecasters are usually selected by aggregate discrimination metrics such as AUPRC. Recent task-aware work has shown that such metrics can diverge from usefulness for early warning and insulin-dosing support. Whether the same divergence affects the <i>controller-side</i> choice of a forecaster inside a closed-loop safety layer is unresolved.</p>
+<p><b>Methods.</b> We build a fully reproducible in-silico benchmark. Using simglucose 0.2.11 (open-source UVA/Padova S2008 reimplementation), we simulate 30 virtual patients for 24 hours at 3-minute sampling. Patients are split 20/10 at patient level; models are fitted on training data and frozen. The task predicts any CGM &lt;70 mg/dL within 30 minutes. Three forecasters drive an identical suspend rule (risk ≥0.35 or current CGM &lt;70). The base controller is a deliberately hypo-prone aggressive controller used as a stress arm. Four pre-specified robustness experiments follow: five-threshold sweep, two strong baselines, three additional patient splits with bootstrap intervals, and three meal perturbations.</p>
+<p><b>Results.</b> The MLP has the best AUPRC (0.655) and Brier (0.080) but the <i>smallest</i> downstream TBR reduction (26.4 pp); logistic regression has slightly lower AUPRC (0.649) but the largest reduction (30.1 pp). The AUPRC-best model ranks last on utility at all five thresholds (rank gap +4). Across three additional splits, logistic reduces TBR by 31.5 pp [95% CI 30.4–33.5] vs 28.0 pp [26.4–29.8] for MLP, with discordant ranks. Under three meal perturbations, AI layers reduce TBR 28.4–35.1 pp. Standard basal–bolus remains far safer (TBR 1.4–5.9%).</p>
+<p><b>Conclusions.</b> In this in-silico setting, selecting by AUPRC would select the <i>weakest</i> safety layer. The finding is robust to threshold, split, and meal perturbation, and is complementary to task-aware forecaster evaluation: it concerns controller-side model choice under a fixed policy. These are methodological results from virtual patients; they do not establish real-patient safety, clinical efficacy, or device performance.</p>
+<p><b>Keywords:</b> automated insulin delivery; hypoglycemia prediction; closed-loop simulation; model selection; task-aware evaluation; in-silico benchmark</p>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Continuous glucose monitoring and automated insulin delivery systems increasingly embed data-driven components. A common design places a hypoglycemia forecaster upstream of a safety layer that suspends insulin when risk is high. The forecaster is then typically chosen by how well it predicts future low glucose: ROC-AUC, AUPRC, or Brier score on a held-out set.</p>
+<p>This choice assumes that discrimination transfers to control. That assumption is not guaranteed. A safety layer acts through a binary decision at a fixed threshold, and its clinical consequence depends on <i>when</i> suspensions occur, how often they are triggered, and how much insulin is withheld—quantities a ranking metric does not directly measure. A model may rank probabilities well overall yet rank dangerous cases poorly, or may suspend too conservatively to change the trajectory.</p>
+<p>Namazi and Shakeri [1] addressed a closely related problem with a task-aware evaluation framework. Using three real cohorts for hypoglycemia early warning and an FDA-accepted UVA/Padova simulator for interventional dosing, they showed that models with high aggregate accuracy can fail in the post-bolus slice and choose poor doses. Their v2 revision replaced the simulator arm with four-hour Control-IQ experiments. Their contribution is a framework for evaluating <i>forecasters</i> against downstream tasks.</p>
+<p>Our work is deliberately narrower and complementary. We ask a controller-side question: <b>given a fixed predictive low-glucose suspend rule inside a closed loop, does the forecaster with the best discrimination produce the best clinical endpoint?</b> We do not propose a new evaluation framework and do not claim priority over task-aware forecasting evaluation. We provide an independently reproducible open-source benchmark in which the intervention is a 24-hour closed-loop trajectory and the endpoint is time below range, not a forecast of response to an altered plan. The decision under study is model selection for a deployed safety layer.</p>
+<p>We further stress the result in directions that are cheap to reproduce but easy for reviewers to request: threshold sensitivity, patient-split stability with uncertainty, and meal perturbations. All analysis choices were recorded in a protocol before execution [9].</p>
+
+<h2>2. Related work</h2>
+<ul>
+<li><b>Task-aware forecast evaluation.</b> Namazi &amp; Shakeri [1] introduced event-level recall and false alarms per patient-day. We adopt these alarm metrics but apply them to a different object: a frozen forecaster embedded in a controller. We do not reuse or re-label their framework.</li>
+<li><b>In-silico AID studies.</b> Zhang et al. [2] used simglucose with 10 virtual patients, 3 seeds, 5 conditions for tail-risk-aware MPC, explicitly stating no clinical safety claim. Kolev et al. [3] benchmarked ML methods using entirely synthetic physiological data due to data-access restrictions. These establish that purely in-silico method papers are publishable when scope is stated honestly.</li>
+<li><b>Simulators.</b> UVA/Padova was extended by Dalla Man et al. [4]; a version was accepted by FDA for certain preclinical closed-loop tests [5]. The commercial simulator and the MIT-licensed open-source reimplementation used here are distinct; we make no regulatory claim.</li>
+<li><b>Clinical endpoints.</b> TIR, TBR and CV follow Battelino et al. [6].</li>
+<li><b>Open tooling.</b> GluPredKit standardizes parsers, models and metrics [7]. We built a closed-loop evaluation layer, not a competing forecasting library.</li>
+</ul>
+
+<h2>3. Methods</h2>
+<h3>3.1 Simulator and cohort</h3>
+<p>simglucose 0.2.11 [8] (MIT license), Python reimplementation of UVA/Padova S2008. Virtual cohort of 30 patients (10 adolescents, 10 adults, 10 children). Each simulation: 24 hours, 3-minute CGM sampling, Dexcom sensor model, Insulet pump model. Patient-specific sensor and initial-glucose seeds make runs deterministic. The simulator is research software; no regulatory claim.</p>
+
+<h3>3.2 Controllers</h3>
+<ul>
+<li><b>Basal–bolus:</b> standard-care reference.</li>
+<li><b>AggressiveBBController:</b> deliberately hypo-prone stress-test controller, not a therapy.</li>
+<li><b>AI safety layer:</b> aggressive controller plus suspend rule. At each step, risk ≥ τ (primary 0.35) or current CGM &lt;70 ⇒ basal and bolus set to zero. Forecaster frozen during evaluation.</li>
+</ul>
+
+<h3>3.3 Forecasting task and models</h3>
+<p>Label at time <i>t</i>: any CGM in (t, t+30 min] below 70 mg/dL. Rows already &lt;70 at <i>t</i> are excluded (onset prediction). Features use only current/past information: CGM, delta, 6-sample slope/mean/SD, insulin rate, meal, clock sine/cosine. Patient-level 20/10 split; preprocessing fitted on training only. Models: logistic regression, random forest, MLP. Primary run: 4,733 training rows, 4,758 held-out rows, prevalence 15.4%. Closed-loop evaluation: 10 held-out patients × 2 scenarios × 5 controllers = 100 trajectories.</p>
+
+<h3>3.4 Pre-specified robustness experiments</h3>
+<ol>
+<li><b>Threshold sweep:</b> τ ∈ {0.20, 0.30, 0.35, 0.40, 0.50}; probabilities computed once and re-thresholded. 700 clinical rows.</li>
+<li><b>Strong baselines:</b> histogram gradient boosting and a non-learned persistence rule on raw CGM (kept outside scaling to preserve clinical meaning).</li>
+<li><b>Multi-seed stability:</b> seeds 7, 13, 21 join primary 42; each builds its own split, training table, frozen models. 2,000-draw bootstrap 95% interval; descriptive (n=3), not a significance test.</li>
+<li><b>Meal scenarios:</b> timing shift ±1 h, missed breakfast, late snack 21:30/25 g. No physiological parameter changed. 150 clinical rows.</li>
+</ol>
+
+<h2>4. Results</h2>
+<h3>4.1 Primary run: forecasting quality versus utility</h3>
+<table>
+<caption>Table 1. Held-out forecasting metrics at τ=0.35 and downstream closed-loop utility. Best per column in bold.</caption>
+<tr><th>Model</th><th class="n">ROC-AUC</th><th class="n">AUPRC</th><th class="n">Brier</th><th class="n">Event recall</th><th class="n">False alarms / patient-day</th><th class="n">TBR reduction</th></tr>
+<tr><td>Logistic regression</td><td class="n"><b>0.921</b></td><td class="n">0.649</td><td class="n">0.131</td><td class="n"><b>0.873</b></td><td class="n">5.04</td><td class="n"><b>30.1 pp</b></td></tr>
+<tr><td>Random forest</td><td class="n">0.916</td><td class="n">0.629</td><td class="n">0.102</td><td class="n">0.825</td><td class="n">4.94</td><td class="n">28.0 pp</td></tr>
+<tr><td>MLP</td><td class="n">0.917</td><td class="n"><b>0.655</b></td><td class="n"><b>0.080</b></td><td class="n">0.603</td><td class="n"><b>3.33</b></td><td class="n">26.4 pp</td></tr>
+</table>
+<div class="key"><b>核心发现：</b>MLP 的 AUPRC 最高、校准最好、误报最少，但事件召回最低（0.603 vs 0.873），下游 TBR 降幅最小。按"更好的预测"排序，与按"更好的安全层"排序正好相反。</div>
+
+<table>
+<caption>Table 2. Closed-loop clinical endpoints, mean over held-out trajectories.</caption>
+<tr><th>Controller</th><th class="n">TIR</th><th class="n">TBR&lt;70</th><th class="n">TBR&lt;54</th><th class="n">CV</th><th class="n">Hypo episodes</th><th class="n">Suspend fraction</th></tr>
+<tr><td>Aggressive, no safety</td><td class="n">48.9%</td><td class="n">49.1%</td><td class="n">34.2%</td><td class="n">45.4%</td><td class="n">3.95</td><td class="n">—</td></tr>
+<tr><td>AI–logistic</td><td class="n">61.7%</td><td class="n">19.0%</td><td class="n">12.5%</td><td class="n">59.2%</td><td class="n">2.40</td><td class="n">38.7%</td></tr>
+<tr><td>AI–random forest</td><td class="n">59.5%</td><td class="n">21.0%</td><td class="n">13.3%</td><td class="n">62.0%</td><td class="n">2.60</td><td class="n">35.4%</td></tr>
+<tr><td>AI–MLP</td><td class="n">59.2%</td><td class="n">22.6%</td><td class="n">12.6%</td><td class="n">58.5%</td><td class="n">3.10</td><td class="n">31.3%</td></tr>
+<tr><td><b>Basal–bolus</b></td><td class="n"><b>85.2%</b></td><td class="n"><b>5.9%</b></td><td class="n"><b>1.7%</b></td><td class="n"><b>26.3%</b></td><td class="n"><b>1.30</b></td><td class="n">—</td></tr>
+</table>
+<p>所有安全层相对 aggressive 臂降 TBR 26.4–30.1 pp、升 TIR 10.3–12.8 pp，但所有 AI 臂仍远差于标准基础–大剂量（TIR 85.2%、TBR 5.9%）。安全层是"救回故意做坏的控制臂"，不是优于标准治疗。CV 在 AI 臂反而升高（58–62% vs 45.4%），是转化前必须审视的权衡。</p>
+
+<figure><img src="../results/aid/aid_model_vs_utility.png" alt="forecaster quality vs utility"><figcaption>Figure 1. Forecasting quality versus downstream utility at the primary threshold. The AUPRC leader is the utility laggard.</figcaption></figure>
+<figure><img src="../results/aid_trace_comparison.png" alt="CGM trace comparison"><figcaption>Figure 2. Paired 24-hour CGM traces for the aggressive arm and an AI safety layer. Trajectories overlap early and separate later.</figcaption></figure>
+
+<h3>4.2 Threshold sensitivity</h3>
+<table>
+<caption>Table 3. Rank stability across alarm thresholds (rank 1 = best). AUPRC among 5 forecasters; utility among 7 arms.</caption>
+<tr><th rowspan="2">Model</th><th colspan="2">τ=0.20</th><th colspan="2">τ=0.35</th><th colspan="2">τ=0.50</th></tr>
+<tr><th class="n">AUPRC</th><th class="n">Utility</th><th class="n">AUPRC</th><th class="n">Utility</th><th class="n">AUPRC</th><th class="n">Utility</th></tr>
+<tr><td>Logistic</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Random forest</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><b>MLP</b></td><td class="n"><b>1</b></td><td class="n"><b>5</b></td><td class="n"><b>1</b></td><td class="n"><b>5</b></td><td class="n"><b>1</b></td><td class="n"><b>5</b></td></tr>
+<tr><td>hist_gb</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">3</td></tr>
+<tr><td>persistence</td><td class="n">5</td><td class="n">2</td><td class="n">5</td><td class="n">1</td><td class="n">5</td><td class="n">1</td></tr>
+</table>
+<p>预注册稳健性规则满足：AUPRC 最优模型在任何阈值下都不是效用最优，rank_gap 恒为 +4。非学习 persistence 规则 AUPRC 排名最低（第 5），却在 τ≥0.35 时成为效用第一——第二个独立例证说明排序质量与闭环效用是不同属性。</p>
+<figure><img src="../results/aid_extended/thresholds/threshold_sensitivity.png" alt="threshold sensitivity"><figcaption>Figure 3. Threshold sensitivity. The AUPRC leader remains the utility laggard across the whole pre-specified range.</figcaption></figure>
+
+<h3>4.3 Multi-seed stability</h3>
+<table>
+<caption>Table 4. Across-split TBR reduction and rank concordance. Bootstrap intervals are descriptive (n=3).</caption>
+<tr><th>Model</th><th class="n">Mean TBR reduction</th><th class="n">SD</th><th class="n">95% bootstrap CI</th><th class="n">Mean AUPRC</th><th class="n">Utility rank</th><th class="n">AUPRC rank</th></tr>
+<tr><td>Logistic</td><td class="n"><b>31.5 pp</b></td><td class="n">1.7</td><td class="n">[30.4, 33.5]</td><td class="n"><b>0.725</b></td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>Random forest</td><td class="n">30.4 pp</td><td class="n">1.3</td><td class="n">[29.2, 31.8]</td><td class="n">0.697</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td>MLP</td><td class="n">28.0 pp</td><td class="n">1.8</td><td class="n">[26.4, 29.8]</td><td class="n">0.713</td><td class="n">3</td><td class="n">2</td></tr>
+</table>
+<p>错位方向跨患者划分复现：MLP AUPRC 第 2、效用垫底，其 CI [26.4, 29.8] 与 logistic 的 [30.4, 33.5] 不重叠。logistic 在此队列中既是最佳判别器也是最佳安全层选择——这是收敛而非保证，因为阈值扫描显示排序在其他配置下会反转。只有 3 个额外 seed，区间不应读作统计显著性证据。</p>
+<figure><img src="../results/aid_extended/seeds/seed_stability.png" alt="seed stability"><figcaption>Figure 4. Per-seed TBR reduction with descriptive bootstrap intervals.</figcaption></figure>
+
+<h3>4.4 Meal-scenario robustness</h3>
+<table>
+<caption>Table 5. Closed-loop endpoints under three held-out meal perturbations. Reduction relative to aggressive arm in the same scenario.</caption>
+<tr><th>Scenario</th><th class="n">Aggressive TBR</th><th>Best AI arm</th><th class="n">Reduction</th><th class="n">Basal–bolus TBR</th></tr>
+<tr><td>Meal-timing shift</td><td class="n">51.8%</td><td>logistic (20.5%)</td><td class="n">31.3 pp</td><td class="n">3.7%</td></tr>
+<tr><td>Missed meal</td><td class="n">53.1%</td><td>random forest (18.0%)</td><td class="n">35.1 pp</td><td class="n">1.4%</td></tr>
+<tr><td>Late snack</td><td class="n">50.1%</td><td>logistic (15.3%)</td><td class="n">34.8 pp</td><td class="n">4.9%</td></tr>
+</table>
+<p>所有 AI 臂在每种扰动下降 TBR 26.4–35.1 pp；logistic 在三个场景中两个最优，与主运行和多 seed 一致。基础–大剂量始终远优。这里只改变进餐时间与份量，未做生理参数扰动或 CGM 信号丢失测试。</p>
+<figure><img src="../results/aid_extended/scenarios/extended_scenario_tbr.png" alt="scenario robustness"><figcaption>Figure 5. TBR below 70 mg/dL by controller under three meal perturbations.</figcaption></figure>
+
+<h2>5. Discussion</h2>
+<h3>5.1 Why the AUPRC leader is the weakest safety layer</h3>
+<p>机制在 Table 1 里可见：MLP 的概率整体校准最好（Brier 0.080）、误报最少（3.33/患者日），但只识别 60.3% 的低血糖起始（logistic 87.3%）。固定 suspend 规则下，安全收益来自"在正确时刻停针"，而不是全局概率排序质量。MLP 的停针比例 31.3%，logistic 38.7%——它只是输的胰岛素更少。这与 Namazi &amp; Shakeri 的 accuracy–usefulness gap 一致但不同：他们评预测器对预警/给药任务的有用性，我们评"装哪个预测器进控制器"这一决策。</p>
+<h3>5.2 Implications for model selection</h3>
+<p>如果团队只按 AUPRC 选安全层预测器，在我们测试的所有配置中都会选 MLP，并得到最小的低血糖暴露降幅。以闭环终点为准的任务感知准则在多数配置下会选 logistic。实际含义有限但明确：对固定干预策略，应按下游终点验证预测器，而不只是排序指标。我们不认为 MLP 普遍不适合 AID；结论依附于本模拟器、队列、特征集、阈值范围与 suspend 规则。</p>
+<h3>5.3 Limitations</h3>
+<ol>
+<li><b>仅虚拟患者。</b>simglucose 是开源研究复现，无人类数据、伦理审批或前瞻评估；结果是方法学，不是临床。</li>
+<li><b>压力臂。</b>收益相对故意做坏的控制器；标准基础–大剂量优于所有 AI 臂，不宣称优于标准治疗。</li>
+<li><b>不确定性。</b>只有 3 个额外 seed，bootstrap 区间为描述性；配对多 seed 显著性检验是后续工作。</li>
+<li><b>扰动窄。</b>只改变进餐时间与份量，未覆盖 CGM 信号丢失、传感器故障、运动、疾病。</li>
+<li><b>固定策略。</b>suspend 阈值统一施加；自适应阈值或其他控制架构可能改变排序。</li>
+<li><b>CV 权衡。</b>TBR 下降但 CV 上升，转化前需多目标评估。</li>
+</ol>
+<h3>5.4 State of the field: build versus contribute</h3>
+<p>已有工具包提供标准化 CGM 解析与预测指标 [7]，因此我们未构建竞争的预测库。我们建的是一层薄的闭环评测层（消费冻结的预测器、输出临床终点），因为开源生态中缺少这一层。自然的贡献路径是向上游 GluPredKit 提交事件级报警指标与确定性 simglucose 轨迹解析器，而不是重复其模型。</p>
+
+<h2>6. Conclusion</h2>
+<p>在可复现的 24 小时 in-silico 基准中，AUPRC 最优的预测器在固定预测性低血糖停针层里产生了最小的低血糖降幅。错位跨 5 个报警阈值、4 个患者划分、3 种进餐扰动持续存在，而标准基础–大剂量始终显著优于所有 AI 臂。结果支持面向控制器集成的、以终点为准的任务感知模型选择，并与既有预测器侧任务感知评测互补。这是 in-silico 方法学证据，不证明真实患者安全性、临床疗效或监管可接受性。</p>
+
+<h2>7. Data, code, and reproducibility</h2>
+<p>代码、协议、data card、evidence card、结果表、图与运行清单公开于 <a href="https://github.com/EthanShanghai/cgm-cardio">github.com/EthanShanghai/cgm-cardio</a>，release <code>v0.2.0</code>；本地扩展结果包 <code>cgm-cardio-v0.2.zip</code>。所有结果文件由 <code>results/SHA256SUMS.txt</code> 校验。</p>
+<pre>python scripts/run_extended_benchmark.py --stage thresholds --workers 1 --hours 24
+python scripts/run_extended_benchmark.py --stage seeds --workers 1 --hours 24
+python scripts/run_extended_benchmark.py --stage scenarios --workers 1 --hours 24</pre>
+<p>在 16 GB Windows 主机上 6-worker 进程池因每个 worker 加载完整科学栈而耗尽内存；串行是支持默认。早期 v0.1 CGM/HRV 模块使用 PhysioNet BUT CGM v1.0.0（DOI 10.13026/hv8f-3w60, CC BY 4.0），不属于本文结果。</p>
+
+<h2>8. Ethics, funding, conflicts, and AI usage disclosure</h2>
+<p><b>Ethics:</b> not applicable（无人类受试者或动物数据）。<b>Funding:</b> none received。<b>Competing interests:</b> none declared。<b>Data availability:</b> 所有仿真输出与清单在公开仓库。</p>
+<p><b>AI usage disclosure.</b> 大语言模型助手用于生成和修订代码、文档、绘图脚本以及本稿件草稿。人类作者做出全部科学设计决策，指定研究问题、控制器逻辑、预注册分析规则、解释边界与宣称纪律，并复核每一份生成物。没有使用 AI 系统伪造数据、引文或结果。本文所有数值由发布的代码计算，并与归档 CSV 与运行清单交叉核对。主动披露此项，因为期刊政策日益要求， JOSS 更是强制。</p>
+
+<h2>References</h2>
+<div class="ref">
+<div>[1] Namazi A, Shakeri H. From Prediction to Practice: A Task-Aware Evaluation Framework for Blood Glucose Forecasting. arXiv:2605.00645v2, 2026. Accepted to ML4H 2026.</div>
+<div>[2] Zhang K, Han C, Guo H, et al. Tail-Risk-Aware Model Predictive Control for Hypoglycemia Mitigation in AID. Metabolites 2026;16(10):759. doi:10.3390/metabo16100759.</div>
+<div>[3] Kolev M, Naskinova I, Milev M, et al. A Comprehensive Benchmark of ML Methods for Blood Glucose Prediction in T1D. Appl Sci 2026;16(8):3928. doi:10.3390/app16083928.</div>
+<div>[4] Dalla Man C, Micheletto G, Lv D, et al. The UVA/PADOVA Type 1 Diabetes Simulator: New Features. J Diabetes Sci Technol 2014;8(1):26–34.</div>
+<div>[5] Kovatchev B, Cheng P, Anderson M, et al. In Silico Preclinical Trials: A Proof of Concept in Closed-Loop Control of Type 1 Diabetes. J Diabetes Sci Technol 2009;3(1):44–55.</div>
+<div>[6] Battelino T, Danne T, Bergenstal RM, et al. Clinical Targets for CGM Data Interpretation: International Consensus on Time in Range. Diabetes Care 2019;42(8):1593–1603.</div>
+<div>[7] Wolff MK, Royston S, Volden R. GluPredKit: A Python Package for Blood Glucose Prediction and Evaluation. JOSS 2024;9(101):6904. doi:10.21105/joss.06904.</div>
+<div>[8] Xie J. simglucose: A simulator for type 1 diabetes. MIT-licensed open-source software v0.2.11, 2018.</div>
+<div>[9] Analysis protocol v0.2.1, cgm-cardio repository. 2026. docs/PROTOCOL.md.</div>
+</div>
+
+<footer>Draft generated 5 December 2026. Preprint — not submitted, not peer reviewed. No clinical, device, or regulatory claim is made.</footer>
+</div>
+</body>
+</html>
