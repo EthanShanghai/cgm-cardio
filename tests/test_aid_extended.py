@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from cgm_cardio.aid.safety import FEATURE_COLUMNS, _classifier
-from cgm_cardio.aid.simulation import ROBUSTNESS_SCENARIOS, SCENARIOS
+from cgm_cardio.aid.scenarios import ROBUSTNESS_SCENARIOS, SCENARIOS
 
 
 def test_persistence_baseline_is_monotone_in_cgm():

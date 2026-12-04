@@ -13,24 +13,9 @@ from simglucose.simulation.env import T1DSimEnv
 from simglucose.simulation.scenario import CustomScenario
 from simglucose.simulation.sim_engine import SimObj
 
+from .scenarios import PATIENT_NAMES, ROBUSTNESS_SCENARIOS, SCENARIOS
 
-PATIENT_NAMES = (
-    [f"adolescent#{i:03d}" for i in range(1, 11)]
-    + [f"adult#{i:03d}" for i in range(1, 11)]
-    + [f"child#{i:03d}" for i in range(1, 11)]
-)
-
-SCENARIOS = {
-    "nominal": [(7.0, 45.0), (12.0, 70.0), (18.0, 60.0)],
-    "meal_size_shift": [(7.0, 65.0), (12.0, 90.0), (18.0, 45.0)],
-    "meal_timing_shift": [(6.5, 45.0), (13.0, 70.0), (19.0, 60.0)],
-    "missed_meal": [(7.0, 45.0), (18.0, 60.0)],
-    "late_snack": [(7.0, 45.0), (12.0, 70.0), (18.0, 60.0), (21.5, 25.0)],
-}
-
-# Scenarios used for robustness checks in the extended benchmark. They are
-# perturbations of the same meal schedule, not physiological manipulations.
-ROBUSTNESS_SCENARIOS = ("meal_timing_shift", "missed_meal", "late_snack")
+__all__ = ["PATIENT_NAMES", "SCENARIOS", "ROBUSTNESS_SCENARIOS", "build_env", "run_one", "run_cohort"]
 
 
 def build_env(patient_name: str, scenario_name: str, seed: int, patient_index: int = 0) -> T1DSimEnv:

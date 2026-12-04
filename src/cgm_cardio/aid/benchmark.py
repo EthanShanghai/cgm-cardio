@@ -5,43 +5,14 @@ import json
 from pathlib import Path
 from typing import Callable
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from simglucose.controller.basal_bolus_ctrller import BBController
 
+from .common import SAMPLE_TIME_MIN, _metrics_row, _split_patients
 from .controllers import AggressiveBBController, AISafeController
-from .metrics import clinical_metrics, clinical_target_check
 from .safety import build_training_table, evaluate_safety_models, fit_safety_models
 from .simulation import PATIENT_NAMES, SCENARIOS, run_cohort
-
-
-SAMPLE_TIME_MIN = 3.0
-
-
-def _split_patients(seed: int, test_size: float = 0.33) -> tuple[list[str], list[str]]:
-    rng = np.random.default_rng(seed)
-    order = rng.permutation(PATIENT_NAMES)
-    n_test = max(2, int(round(len(order) * test_size)))
-    return list(order[n_test:]), list(order[:n_test])
-
-
-def _metrics_row(trace: pd.DataFrame, controller) -> dict:
-    metrics = clinical_metrics(trace, sample_time_min=SAMPLE_TIME_MIN)
-    first = trace.iloc[0]
-    row = {
-        "trace_id": first.get("trace_id", ""),
-        "patient_id": first.get("patient_id", ""),
-        "scenario": first.get("scenario", ""),
-        "seed": int(first.get("seed", 0)),
-        "controller": first.get("controller", ""),
-        **metrics,
-    }
-    if hasattr(controller, "suspend_fraction"):
-        row["safety_suspend_fraction"] = controller.suspend_fraction
-        row["mean_predicted_risk"] = controller.mean_risk
-    row.update({f"target_{k}": v for k, v in clinical_target_check(metrics).items()})
-    return row
 
 
 def _evaluate_controller(
@@ -73,6 +44,8 @@ def run_benchmark(
     model_names: tuple[str, ...] = ("logistic", "random_forest", "mlp"),
     threshold: float = 0.35,
 ) -> dict:
+    import matplotlib.pyplot as plt
+
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     train_patients, test_patients = _split_patients(seed)

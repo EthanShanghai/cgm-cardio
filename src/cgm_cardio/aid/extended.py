@@ -15,16 +15,23 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from simglucose.controller.basal_bolus_ctrller import BBController
 
-from .benchmark import _metrics_row, _split_patients
-from .controllers import AggressiveBBController, AISafeController
+from .common import SAMPLE_TIME_MIN, _metrics_row, _split_patients
 from .metrics import clinical_metrics, event_level_metrics
 from .safety import build_training_table, evaluate_safety_models, fit_safety_models
-from .simulation import ROBUSTNESS_SCENARIOS, run_cohort, run_one
+from .scenarios import ROBUSTNESS_SCENARIOS
+
+
+def _simulator_deps():
+    """Import simulator-only helpers on demand (they require ``simglucose``)."""
+    from simglucose.controller.basal_bolus_ctrller import BBController
+
+    from .controllers import AggressiveBBController, AISafeController
+    from .simulation import run_cohort, run_one
+
+    return BBController, AggressiveBBController, AISafeController, run_cohort, run_one
 
 SAMPLE_TIME_MIN = 3.0
 BASE_SCENARIOS = ("nominal", "meal_size_shift")
@@ -44,6 +51,7 @@ def _simulate_one(payload: dict) -> dict:
     threshold = payload["threshold"]
     hours = payload["hours"]
 
+    BBController, AggressiveBBController, AISafeController, _, run_one = _simulator_deps()
     if spec["kind"] == "aggressive":
         factory = AggressiveBBController
     elif spec["kind"] == "bb":
@@ -68,6 +76,7 @@ def _simulate_trace(payload: dict) -> pd.DataFrame:
     spec = payload["spec"]
     models = payload["models"]
     threshold = payload["threshold"]
+    BBController, AggressiveBBController, AISafeController, _, run_one = _simulator_deps()
     if spec["kind"] == "aggressive":
         factory = AggressiveBBController
     elif spec["kind"] == "bb":
@@ -193,6 +202,8 @@ def run_threshold_sweep(
     model_names: tuple[str, ...] = DEFAULT_MODELS,
 ) -> dict:
     """Threshold sensitivity plus non-learned / gradient-boosted baselines."""
+    import matplotlib.pyplot as plt
+
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     _, test_patients, training_table, models, heldout_table, unsafe_rows = _fit_shared(
@@ -333,6 +344,8 @@ def run_seed_stability(
     model_names: tuple[str, ...] = CORE_MODELS,
 ) -> dict:
     """Re-run the core benchmark on additional patient splits and seeds."""
+    import matplotlib.pyplot as plt
+
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -439,12 +452,15 @@ def run_scenario_robustness(
     model_names: tuple[str, ...] = CORE_MODELS,
 ) -> dict:
     """Test meal-timing perturbation, a missed meal and a late snack."""
+    import matplotlib.pyplot as plt
+
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     _, test_patients, _, models, _, _ = _fit_shared(
         seed, hours, model_names, with_heldout=False, workers=workers
     )
 
+    _, AggressiveBBController, _, run_cohort, _ = _simulator_deps()
     clinical_rows, summary_rows = [], []
     for scenario in ROBUSTNESS_SCENARIOS:
         rows = []
