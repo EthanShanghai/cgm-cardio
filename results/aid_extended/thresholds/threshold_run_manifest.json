@@ -1,0 +1,26 @@
+{
+  "stage": "threshold_and_baselines",
+  "seed": 42,
+  "hours_per_trace": 24.0,
+  "train_patients": 20,
+  "test_patients": 10,
+  "thresholds": [
+    0.2,
+    0.3,
+    0.35,
+    0.4,
+    0.5
+  ],
+  "models": [
+    "logistic",
+    "random_forest",
+    "mlp",
+    "hist_gb",
+    "persistence"
+  ],
+  "n_training_rows": 4733,
+  "n_heldout_forecast_rows": 4758,
+  "n_clinical_rows": 700,
+  "workers": 1,
+  "scope": "in-silico methodological benchmark; not clinical evidence"
+}

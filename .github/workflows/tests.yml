@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      # Base install only. The AID closed-loop simulator (simglucose 0.2.11)
+      # pins gym==0.9.4 and numpy<2, so it runs in a dedicated environment
+      # instead of this matrix; see README.md "Run the AID benchmark".
+      # AID pure-algorithm tests (metrics, safety, leakage) still run here.
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest

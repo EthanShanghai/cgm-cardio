@@ -1,0 +1,29 @@
+{
+  "simulator": "simglucose 0.2.11",
+  "simulator_provenance": "Open-source Python implementation of UVA/Padova 2008 T1D simulator; research use only",
+  "simulator_license": "MIT",
+  "cohort_size": 30,
+  "train_patients": 20,
+  "test_patients": 10,
+  "train_scenarios": [
+    "nominal"
+  ],
+  "test_scenarios": [
+    "nominal",
+    "meal_size_shift"
+  ],
+  "hours_per_trace": 24.0,
+  "sample_time_minutes": 3.0,
+  "seed": 42,
+  "safety_threshold": 0.35,
+  "model_names": [
+    "logistic",
+    "random_forest",
+    "mlp"
+  ],
+  "n_training_rows": 4733,
+  "n_heldout_forecast_rows": 4758,
+  "hypoglycemia_prevalence_train": 0.1339530952884006,
+  "n_evaluation_traces": 100,
+  "scope": "In-silico methodological benchmark; not a clinical trial, not a regulatory submission, and not evidence of real-patient safety."
+}

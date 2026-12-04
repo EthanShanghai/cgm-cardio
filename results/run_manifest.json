@@ -1,0 +1,15 @@
+{
+  "dataset": "PhysioNet BUT CGM v1.0.0",
+  "doi": "10.13026/hv8f-3w60",
+  "license": "CC BY 4.0",
+  "n_measurements_discovered": 63,
+  "n_measurements_with_daily_features": 63,
+  "n_participants_with_daily_features": 58,
+  "n_participant_days": 579,
+  "n_next_day_examples": 454,
+  "n_multimodal_next_day_examples": 60,
+  "n_model_evaluation_examples": 42,
+  "n_model_evaluation_participants": 9,
+  "model_evaluation_run": true,
+  "scope": "Exploratory physiological signal analysis; not cardiovascular event prediction."
+}

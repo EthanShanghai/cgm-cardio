@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the repository URL and commit SHA until a release DOI is available."
+title: "cgm-cardio: reproducible CGM analysis and task-aware AID AI safety benchmarks"
+type: software
+authors:
+  - name: "cgm-cardio contributors"
+version: 0.2.0
+date-released: 2026-12-04
+url: "https://github.com/REPLACE_WITH_PUBLIC_REPOSITORY/cgm-cardio"
+license: MIT
+repository-code: "https://github.com/REPLACE_WITH_PUBLIC_REPOSITORY/cgm-cardio"
