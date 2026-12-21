@@ -3,9 +3,12 @@ message: "If you use this software, please cite it using the repository URL and 
 title: "cgm-cardio: reproducible CGM analysis and task-aware AID AI safety benchmarks"
 type: software
 authors:
-  - name: "cgm-cardio contributors"
+  - family-names: "Hu"
+    given-names: "Jianping"
+    orcid: "https://orcid.org/0009-0002-8163-5237"
+    email: "hujpsh@163.com"
 version: 0.2.0
-date-released: 2026-12-04
+date-released: 2026-12-21
 url: "https://github.com/EthanShanghai/cgm-cardio"
 license: MIT
 repository-code: "https://github.com/EthanShanghai/cgm-cardio"

@@ -147,7 +147,7 @@ See [protocol](docs/PROTOCOL.md), [data card](docs/DATA_CARD.md) and [publicatio
 
 `paper/main.tex` + `paper/refs.bib` contain a complete English preprint draft titled *Does better hypoglycemia forecasting improve closed-loop safety? An in-silico benchmark of model selection for a predictive low-glucose suspend layer*. It reports the primary run plus all three extended experiments (threshold sweep, multi-seed bootstrap, meal perturbations), explicitly cites arXiv:2605.00645 as complementary controller-side evidence, and includes a full AI usage disclosure. `paper/preview.html` is a self-contained reading version with the figures inlined from `results/`.
 
-Status: **draft, not submitted, not peer reviewed.** Author names, affiliations, email and ORCID are placeholders in `main.tex` and must be filled before arXiv upload. No local TeX compiler is required: Overleaf compiles the source for free. Subjects proposed: cs.LG + q-bio.QM.
+Status: **draft, not submitted, not peer reviewed.** Author name, affiliation, corresponding email and ORCID are filled in `main.tex` and `CITATION.cff` (Hu Jianping, ORCID 0009-0002-8163-5237, hujpsh@163.com) and published on this repository's `main` branch. No local TeX compiler is required: Overleaf compiles the source for free. Subjects proposed: cs.LG + q-bio.QM.
 
 ## Citation
 

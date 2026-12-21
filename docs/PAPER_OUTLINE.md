@@ -73,9 +73,9 @@
 | 6 | State of the field | JOSS 与期刊都会问"为何不直接贡献给现有项目" | 写清 build vs. contribute，呼应 `EXTERNAL_PR.md` 的 GluPredKit 策略 | ✅ 已写入 `paper/main.tex` §5.4 / `preview.html` §5.4 |
 | 7 | **AI usage disclosure** | JOSS 强制；其他期刊也日益要求 | 写明工具/版本/用途，声明人工复核全部输出、核心设计决策由人做出 | ✅ 已写入 §8（含"无伪造数据/引文/结果"声明与人工复核范围） |
 | 8 | 必引文献 | 漏掉 2605.00645 会被直接指出"未对比同期工作" | 见第 5 节 | ✅ 9 篇全部核准书目信息并写入 `paper/refs.bib`；2605.00645 在 §1/§2/§5.1 显式对比 |
-| 9 | 投稿元数据 | 缺一即退修 | 单位、ORCID、数据/代码可用性声明、伦理 "not applicable"、利益冲突、funding "none" | 🟡 数据/伦理/利益冲突/funding 已写入 §7–8；**姓名、单位、邮箱、ORCID为占位符，须由作者填写后才能上传 arXiv** |
+| 9 | 投稿元数据 | 缺一即退修 | 单位、ORCID、数据/代码可用性声明、伦理 "not applicable"、利益冲突、funding "none" | 🟡 数据/伦理/利益冲突/funding 已写入 §7–8；✅ 姓名、单位、邮箱、ORCID 已填写并发布到公开仓库（2026-12-21） |
 
-**投稿就绪度判断（2026-12-05 更新）**：1–8 项全部完成。阈值稳健性、多 seed CI、场景扰动三项加固实验均已跑完并落盘；仓库已公开（v0.2.0 release + CI 全绿）；英文全文草稿已完成于 `paper/main.tex`（含 9 篇核准引文、全部图表、AI usage disclosure、§5.4 build vs. contribute）。**唯一剩余阻塞项是第 9 项：作者姓名、单位、邮箱、ORCID 需由本人填写**，填完即可上传 arXiv（cs.LG + q-bio.QM）。本地无 LaTeX 编译器，可用 Overleaf 免费在线编译；`paper/preview.html` 为即时可读的全文预览。
+**投稿就绪度判断（2026-12-05 更新）**：1–8 项全部完成。阈值稳健性、多 seed CI、场景扰动三项加固实验均已跑完并落盘；仓库已公开（v0.2.0 release + CI 全绿）；英文全文草稿已完成于 `paper/main.tex`（含 9 篇核准引文、全部图表、AI usage disclosure、§5.4 build vs. contribute）。**第 9 项作者元数据已补齐并发布；已具备上传 arXiv 条件（cs.LG + q-bio.QM）**。本地无 LaTeX 编译器，可用 Overleaf 免费在线编译；`paper/preview.html` 为即时可读的全文预览。
 
 ## 5. 最小必引文献集
 
